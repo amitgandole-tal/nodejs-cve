@@ -28,7 +28,7 @@ app.use(helmet()); // Using vulnerable version
 app.use(cors()); // Using vulnerable version
 app.use(morgan('combined'));
 app.use(bodyParser.json({ limit: '50mb' })); // Vulnerable to large payloads
-app.use(bodyParser.urlencoded({ extended: true }));
+app.use(bodyParser.urlencoded({ extended: false, depth: 32 }));
 app.use(cookieParser());
 
 // Vulnerable template setup using handlebars
@@ -112,7 +112,7 @@ app.get('/api/request', (req, res) => {
 
 // Route using vulnerable JWT
 app.post('/api/login', async (req, res) => {
-  const { username, password } = req.body;
+  const { username, password } = req.body || {};
   
   if (username === 'admin' && password === 'password') {
     // Using vulnerable jsonwebtoken version
@@ -134,7 +134,7 @@ app.post('/api/login', async (req, res) => {
 
 // Route using vulnerable bcrypt
 app.post('/api/hash', async (req, res) => {
-  const { password } = req.body;
+  const { password } = req.body || {};
   
   try {
     // Using vulnerable bcrypt version
